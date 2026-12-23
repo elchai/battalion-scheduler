@@ -1162,6 +1162,9 @@ const CONFIG = {
     // --- Green API disabled in public demo (no real credentials shipped) ---
     greenApi: null,
 
+    // --- Demo signup: the server sends the welcome WhatsApp and alerts the owner ---
+    demoSignupUrl: 'https://us-central1-timchuron.cloudfunctions.net/demoSignup',
+
     // --- Firebase disabled in public demo (fully client-side, seed data only) ---
     firebase: null,
     firebaseEnabled: false,
