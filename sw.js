@@ -1,4 +1,4 @@
-const CACHE_NAME = 'battalion-v310';
+const CACHE_NAME = 'battalion-v311';
 const ASSETS = [
     './',
     './index.html',

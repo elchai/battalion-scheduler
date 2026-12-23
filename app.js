@@ -469,6 +469,20 @@ function unlockDemo() {
     document.getElementById('loginDemoFields').style.display = '';
 }
 
+// Server side sends the welcome WhatsApp and alerts the owner, so no credentials ship here.
+// Fire and forget: a failure never blocks the login.
+function reportDemoSignup(name, phone, email) {
+    try {
+        fetch(CONFIG.demoSignupUrl, {
+            method: 'POST',
+            keepalive: true,
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ source: 'gdudon-demo', name, phone, email })
+        }).then(r => { if (!r.ok) console.warn('Demo signup response:', r.status); })
+            .catch(err => console.warn('Demo signup failed:', err));
+    } catch (err) { console.warn('Demo signup failed:', err); }
+}
+
 function doDemoLogin() {
     const name = (document.getElementById('loginDemoName')?.value || '').trim();
     const email = (document.getElementById('loginEmail')?.value || '').trim();
@@ -491,7 +505,8 @@ function doDemoLogin() {
         db.collection(CONFIG.visitorCollection || 'demo-visitors').add(visitorData)
             .catch(err => console.warn('Failed to save visitor:', err));
     }
-    if (CONFIG.greenApi && phone) sendGreenApiWhatsApp(name, phone);
+    if (CONFIG.demoSignupUrl) reportDemoSignup(name, phone, email);
+    else if (CONFIG.greenApi && phone) sendGreenApiWhatsApp(name, phone);
 
     currentUser = { name, unit: 'gdudi', personalId: '', company: 'gdudi', role: '' };
     localStorage.setItem(CONFIG.storagePrefix + 'User', JSON.stringify(currentUser));
